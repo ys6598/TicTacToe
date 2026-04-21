@@ -41,19 +41,15 @@ public class TicTacToe {
     }
 
     public static char[] performToss() {
-        Random random  = new Random();
-        int tossResult = random.nextInt(2);
+        Random random    = new Random();
+        int tossResult   = random.nextInt(2);
         char[] gameState = new char[3];
 
         if (tossResult == 0) {
-            gameState[0] = '1';
-            gameState[1] = 'X';
-            gameState[2] = 'O';
+            gameState[0] = '1'; gameState[1] = 'X'; gameState[2] = 'O';
             System.out.println("Toss Result: Player 1 goes first!");
         } else {
-            gameState[0] = '2';
-            gameState[1] = 'O';
-            gameState[2] = 'X';
+            gameState[0] = '2'; gameState[1] = 'O'; gameState[2] = 'X';
             System.out.println("Toss Result: Player 2 goes first!");
         }
 
@@ -64,8 +60,13 @@ public class TicTacToe {
 
     public static int getUserSlot(Scanner input, int currentPlayer) {
         System.out.print("Player " + currentPlayer + " - Enter slot (1-9): ");
-        int slot = input.nextInt();
-        return slot;
+        return input.nextInt();
+    }
+
+    public static int[] slotToIndex(int slot) {
+        int row = (slot - 1) / 3;
+        int col = (slot - 1) % 3;
+        return new int[]{row, col};
     }
 
     public static void main(String[] args) {
@@ -79,12 +80,14 @@ public class TicTacToe {
         printBoard(board);
         System.out.println();
 
-        char[] gameState = performToss();
+        char[] gameState  = performToss();
         int currentPlayer = Character.getNumericValue(gameState[0]);
         System.out.println();
 
         int slot = getUserSlot(input, currentPlayer);
-        System.out.println("Player " + currentPlayer + " selected slot: " + slot);
+
+        int[] index = slotToIndex(slot);
+        System.out.println("Slot " + slot + " maps to → Row: " + index[0] + ", Column: " + index[1]);
 
         input.close();
     }
