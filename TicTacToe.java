@@ -69,6 +69,20 @@ public class TicTacToe {
         return new int[]{row, col};
     }
 
+    public static boolean isValidMove(char[][] board, int row, int col) {
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            System.out.println("Invalid move! Row and column must be between 0 and 2.");
+            return false;
+        }
+
+        if (board[row][col] != '-') {
+            System.out.println("Invalid move! Cell is already occupied.");
+            return false;
+        }
+
+        return true;
+    }
+
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
@@ -87,7 +101,16 @@ public class TicTacToe {
         int slot = getUserSlot(input, currentPlayer);
 
         int[] index = slotToIndex(slot);
-        System.out.println("Slot " + slot + " maps to → Row: " + index[0] + ", Column: " + index[1]);
+        int row     = index[0];
+        int col     = index[1];
+        System.out.println("Slot " + slot + " maps to → Row: " + row + ", Column: " + col);
+
+        boolean valid = isValidMove(board, row, col);
+        if (valid) {
+            System.out.println("Move is valid! Slot " + slot + " is available.");
+        } else {
+            System.out.println("Please choose a different slot.");
+        }
 
         input.close();
     }
