@@ -1,8 +1,10 @@
+import java.util.Random;
+import java.util.Scanner;
+
 public class TicTacToe {
 
     public static char[][] initializeBoard() {
         char[][] board = new char[3][3];
-
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
                 board[row][col] = '-';
@@ -23,11 +25,67 @@ public class TicTacToe {
         }
     }
 
-    public static void main(String[] args) {
-        char[][] board = initializeBoard();
+    public static void printSlotGuide() {
+        System.out.println("Slot Reference:");
+        System.out.println("-------------");
+        int slot = 1;
+        for (int row = 0; row < 3; row++) {
+            System.out.print("| ");
+            for (int col = 0; col < 3; col++) {
+                System.out.print(slot + " | ");
+                slot++;
+            }
+            System.out.println();
+            System.out.println("-------------");
+        }
+    }
 
+    public static char[] performToss() {
+        Random random  = new Random();
+        int tossResult = random.nextInt(2);
+        char[] gameState = new char[3];
+
+        if (tossResult == 0) {
+            gameState[0] = '1';
+            gameState[1] = 'X';
+            gameState[2] = 'O';
+            System.out.println("Toss Result: Player 1 goes first!");
+        } else {
+            gameState[0] = '2';
+            gameState[1] = 'O';
+            gameState[2] = 'X';
+            System.out.println("Toss Result: Player 2 goes first!");
+        }
+
+        System.out.println("Player 1 Symbol: " + gameState[1]);
+        System.out.println("Player 2 Symbol: " + gameState[2]);
+        return gameState;
+    }
+
+    public static int getUserSlot(Scanner input, int currentPlayer) {
+        System.out.print("Player " + currentPlayer + " - Enter slot (1-9): ");
+        int slot = input.nextInt();
+        return slot;
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        char[][] board = initializeBoard();
         System.out.println("Welcome to Tic-Tac-Toe!");
         System.out.println();
+        printSlotGuide();
+        System.out.println();
         printBoard(board);
+        System.out.println();
+
+        char[] gameState = performToss();
+        int currentPlayer = Character.getNumericValue(gameState[0]);
+        System.out.println();
+
+        int slot = getUserSlot(input, currentPlayer);
+        System.out.println("Player " + currentPlayer + " selected slot: " + slot);
+
+        input.close();
     }
 }
